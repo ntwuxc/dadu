@@ -1,6 +1,38 @@
 # DADU 课堂广播
 
-DADU 是面向学校机房和信息科技课堂的局域网教学工具。教师在自己的电脑上编辑、保存和发布 `.dadu` 课件，学生通过浏览器或桌面客户端进入课堂，跟随教师的讲解，在自己的设备上编写和运行 Python。提前准备好发布包和所需依赖后，可以在无外网的机房开展教学。
+DADU 是面向学校机房和信息科技课堂的开源局域网教学工具。老师可以在教师机上编辑并发布 `.dadu` 课件，学生在同一局域网用浏览器或桌面客户端加入课堂，跟着讲解编写和运行 Python。提前准备好发布包和运行依赖后，也可以在无外网的机房使用。
+
+## 下载 v0.1.0
+
+[Windows 下载（32 位 ZIP）](https://github.com/ntwuxc/dadu/releases/download/v0.1.0/dadu-windows-386.zip) · [Linux 下载（x86-64 tar.gz）](https://github.com/ntwuxc/dadu/releases/download/v0.1.0/dadu-linux-amd64.tar.gz) · [版本说明](https://github.com/ntwuxc/dadu/releases/tag/v0.1.0)
+
+## 课堂演示
+
+老师发布示例课件，学生在浏览器里接收课件并运行 Python。
+
+![DADU v0.1.0 操作演示：教师发布课件，学生接收并运行 Python](docs/images/classroom-demo-v0.1.0.gif)
+
+<details>
+<summary>查看教师端和学生端静态截图</summary>
+
+**教师端**　打开示例课件并发布，进入授课模式后可向学生同步当前教学段落。
+
+![DADU 教师端授课界面，展示示例课件和 Python 演示代码](docs/images/teacher-v0.1.0.png)
+
+**学生端**　在浏览器里接收同一份课件，并运行 Python 示例查看输出。
+
+![DADU 学生端浏览器界面，展示已接收的课件、Python 代码和运行输出](docs/images/student-v0.1.0.png)
+
+</details>
+
+## 快速开始
+
+1. **启动教师端。** 在对应平台的发布目录中，Windows 双击 `DADU.exe`，Linux 运行 `./DADU`。在 Linux 上也可运行 `./DADU -headless`，然后在教师机浏览器打开 `http://127.0.0.1:18280/teacher`。Windows 桌面端需要兼容的 WebView2，Linux 发布包需要 GTK3 和 WebKit2GTK 4.1。
+2. **发布课件。** 在教师界面打开包内的 `default.dadu`，然后点击「发布」。
+3. **让学生接入。** 学生在同一局域网内用浏览器打开 `http://192.0.2.100:18280/student`，把示例 IP 换成教师机的局域网 IP。若防火墙拦截连接，请在教师机上为机房网段放行 TCP `18280`。使用学生桌面端时，在可执行文件同目录的 `dadu-client-config.json` 中将 `server` 设为 `http://192.0.2.100:18280`，再运行 `DADU-Student.exe` 或 `./DADU-Student`。
+4. **试讲一段。** 教师点击「授课」并切换教学段落，检查学生页面是否跟随。让学生在 Python 代码块中运行 `print("课堂测试")`，确认能看到输出。
+
+如果只有一台电脑，可以先启动教师端，再在同一台电脑的浏览器打开 `http://127.0.0.1:18280/student` 试收课件。
 
 ## 主要功能
 
@@ -8,13 +40,6 @@ DADU 是面向学校机房和信息科技课堂的局域网教学工具。教师
 - **课堂同步**：在授课模式下，向学生同步当前教学段落和教师在演示代码框中的修改。
 - **学生练习**：学生可以修改并运行代码、查看输出和报错、导出自己的练习。
 - **执行环境**：学生浏览器可用内置 Brython 运行基础 Python，也可在配置可用时连接学生机上的 Jupyter。教师端和学生桌面端优先使用各自设备上的 Jupyter，服务或 Python 内核不可用时使用本机 Python 3。
-
-## 快速开始
-
-1. **启动教师端。** 在对应平台的发布目录中，Windows 双击 `DADU.exe`，Linux 运行 `./DADU`。在 Linux 上也可运行 `./DADU -headless`，然后在教师机浏览器打开 `http://127.0.0.1:18280/teacher`。Windows 桌面端需要兼容的 WebView2，Linux 发布包需要 GTK3 和 WebKit2GTK 4.1。
-2. **发布课件。** 在教师界面打开 `default.dadu` ，或使用内置3个示例，然后点击「发布」。
-3. **让学生接入。** 学生在同一局域网内用浏览器打开 `http://192.0.2.100:18280/student`，把示例 IP 换成教师机的局域网 IP。若防火墙拦截连接，请在教师机上为机房网段放行 TCP `18280`。使用学生桌面端时，在可执行文件同目录的 `dadu-client-config.json` 中将 `server` 设为 `http://192.0.2.100:18280`，再运行 `DADU-Student.exe` 或 `./DADU-Student`。
-4. **试讲一段。** 教师点击「授课」并切换教学段落，检查学生页面是否跟随。让学生在 Python 代码块中运行 `print("课堂测试")`，确认能看到输出。
 
 ## 从源码运行
 
