@@ -1,0 +1,21 @@
+# Node dependencies and build outputs
+frontend/node_modules/
+dist/
+webview2.zip
+webview2/
+Microsoft.WebView2.FixedVersionRuntime.*.cab
+
+# Local logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local classroom configuration and credentials
+.env
+.env.*
+student-list.py
+roster.json
+dadu-client-config.json
+dadu-student.json
+!/assets/student-list.py
+!/assets/dadu-client-config.json
