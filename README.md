@@ -8,27 +8,35 @@ DADU 是面向学校机房和信息科技课堂的开源局域网教学工具。
 
 ## 课堂演示
 
-老师发布示例课件，学生在浏览器里接收课件并运行 Python。
+老师打开《Python · for 循环》，切到「for 每次取出一个值」并发布课件。学生在浏览器里收到课件，点击「运行」，看到数字 1、2、3 和「循环结束」。
 
-![DADU v0.1.0 操作演示：教师发布课件，学生接收并运行 Python](docs/images/classroom-demo-v0.1.0.gif)
+![DADU v0.1.0 的 for 循环课堂演示，展示老师发布、学生接收并运行代码的过程](docs/images/classroom-demo-v0.1.0.gif)
 
 <details>
 <summary>查看教师端和学生端静态截图</summary>
 
 **教师端**　打开示例课件并发布，进入授课模式后可向学生同步当前教学段落。
 
-![DADU 教师端授课界面，展示示例课件和 Python 演示代码](docs/images/teacher-v0.1.0.png)
+![DADU 教师端的 for 循环课件和演示代码](docs/images/teacher-v0.1.0.png)
 
 **学生端**　在浏览器里接收同一份课件，并运行 Python 示例查看输出。
 
-![DADU 学生端浏览器界面，展示已接收的课件、Python 代码和运行输出](docs/images/student-v0.1.0.png)
+![DADU 学生端的 for 循环代码与运行输出](docs/images/student-v0.1.0.png)
 
 </details>
+
+## 下载教学示例
+
+下载 `.dadu` 文件后，在教师端点击「打开」，选择课件，然后点击「发布」。
+
+- [Python · if 分支语句](https://raw.githubusercontent.com/ntwuxc/dadu/main/assets/examples/01-Python-if.dadu)
+- [Python · for 循环](https://raw.githubusercontent.com/ntwuxc/dadu/main/assets/examples/02-Python-for.dadu)
+- [Python · 函数和模块](https://raw.githubusercontent.com/ntwuxc/dadu/main/assets/examples/03-Python-functions.dadu)
 
 ## 快速开始
 
 1. **启动教师端。** 在对应平台的发布目录中，Windows 双击 `DADU.exe`，Linux 运行 `./DADU`。在 Linux 上也可运行 `./DADU -headless`，然后在教师机浏览器打开 `http://127.0.0.1:18280/teacher`。Windows 桌面端需要兼容的 WebView2，Linux 发布包需要 GTK3 和 WebKit2GTK 4.1。
-2. **发布课件。** 在教师界面打开包内的 `default.dadu`，然后点击「发布」。
+2. **发布课件。** 打开包内的 `default.dadu` 或上方下载的教学示例，然后点击「发布」。
 3. **让学生接入。** 学生在同一局域网内用浏览器打开 `http://192.0.2.100:18280/student`，把示例 IP 换成教师机的局域网 IP。若防火墙拦截连接，请在教师机上为机房网段放行 TCP `18280`。使用学生桌面端时，在可执行文件同目录的 `dadu-client-config.json` 中将 `server` 设为 `http://192.0.2.100:18280`，再运行 `DADU-Student.exe` 或 `./DADU-Student`。
 4. **试讲一段。** 教师点击「授课」并切换教学段落，检查学生页面是否跟随。让学生在 Python 代码块中运行 `print("课堂测试")`，确认能看到输出。
 
